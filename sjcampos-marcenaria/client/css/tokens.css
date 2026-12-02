@@ -1,0 +1,48 @@
+/* Fontes locais (SIL Open Font License) */
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('../assets/fonts/playfair-display-latin-wght-normal.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('../assets/fonts/playfair-display-latin-wght-italic.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('../assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  --black: #0d0d0d;
+  --graphite: #1a1a1a;
+  --graphite-2: #262626;
+  --gold: #d4af37;
+  --amber: #f59e0b;
+  --gold-ink: #75580a; /* dourado escuro: contraste sobre fundo claro */
+  --ivory: #f3f0e9;
+  --text: #ece8df;
+  --muted: #aaa49a;
+  --danger: #ff9b8a;
+  --success: #a8dca0;
+
+  --line: rgba(255, 255, 255, 0.09);
+  --line-gold: rgba(212, 175, 55, 0.32);
+  --shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.75);
+  --gradient-gold: linear-gradient(120deg, #d4af37 0%, #f0d37a 40%, #f59e0b 100%);
+
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  --radius: 6px;
+  --nav-height: 84px;
+  --section-space: clamp(80px, 10vw, 140px);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}

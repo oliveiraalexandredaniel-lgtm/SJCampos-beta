@@ -1,0 +1,13 @@
+{
+  "name": "sjcampos-marcenaria",
+  "version": "0.1.0-beta",
+  "private": true,
+  "description": "Landing page e captação de orçamentos da SJCampos Marcenaria",
+  "scripts": {
+    "postinstall": "npm --prefix server install",
+    "start": "npm --prefix server start",
+    "dev": "npm --prefix server run dev",
+    "test": "npm --prefix server test"
+  },
+  "engines": { "node": ">=20.12" }
+}

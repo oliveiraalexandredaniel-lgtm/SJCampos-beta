@@ -1,0 +1,15 @@
+/* Scroll reveal. A classe .has-reveal só existe quando o JS está ativo,
+   então o conteúdo continua visível sem JavaScript.
+   Usa "translate" para não conflitar com os "transform" de hover. */
+.has-reveal .reveal {
+  opacity: 0;
+  translate: 0 36px;
+  transition: opacity 0.9s var(--ease) var(--delay, 0ms), translate 0.9s var(--ease) var(--delay, 0ms);
+}
+.has-reveal .reveal.is-visible { opacity: 1; translate: 0 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0ms !important; }
+  .has-reveal .reveal { opacity: 1; translate: none; }
+}
