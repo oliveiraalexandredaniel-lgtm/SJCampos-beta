@@ -1,26 +1,20 @@
 import fs from 'node:fs';
 import { createJsonDatabase } from './json.js';
-import { createSqliteDatabase } from './sqlite.js';
+import { createPostgresDatabase } from './postgres.js';
 
 /**
- * Todos os drivers expõem a mesma interface:
- *   { driver, location, criar(dados), listar(), close() }
- * Para migrar para PostgreSQL/MySQL, basta criar um novo driver com ela
- * (as chamadas nas rotas passariam a usar await).
+ * Interface comum dos drivers (todos podem ser assíncronos):
+ *   { driver, location, criar(dados), listar({limite, deslocamento}), close() }
+ *
+ * Produção: PostgreSQL via DATABASE_URL (obrigatório).
+ * Desenvolvimento sem DATABASE_URL: arquivo JSON local, apenas para testar a interface.
  */
-export async function createDatabase({ dbDriver, dataDir }) {
-  if (!['auto', 'sqlite', 'json'].includes(dbDriver)) {
-    throw new Error(`DB_DRIVER inválido: "${dbDriver}". Use auto, sqlite ou json.`);
-  }
-  fs.mkdirSync(dataDir, { recursive: true });
+export async function createDatabase({ databaseUrl, databaseSsl, dataDir, isProduction }) {
+  if (databaseUrl) return createPostgresDatabase({ databaseUrl, databaseSsl });
 
-  if (dbDriver !== 'json') {
-    try {
-      return await createSqliteDatabase(dataDir);
-    } catch (error) {
-      if (dbDriver === 'sqlite') throw error;
-      console.warn(`[banco] SQLite indisponível (${error.message.split('\n')[0]}). Usando arquivo JSON.`);
-    }
-  }
+  if (isProduction) throw new Error('DATABASE_URL é obrigatória em produção.');
+
+  console.warn('[banco] DATABASE_URL ausente: usando arquivo JSON local (somente desenvolvimento).');
+  fs.mkdirSync(dataDir, { recursive: true });
   return createJsonDatabase(dataDir);
 }

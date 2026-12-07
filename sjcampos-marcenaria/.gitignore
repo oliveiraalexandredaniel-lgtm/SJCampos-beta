@@ -1,7 +1,14 @@
-node_modules/
+# Segredos: nunca versionar
 .env
-server/data/*
-!server/data/.gitkeep
+.env.*
+!.env.example
+
+# Dependências
+node_modules/
+
+# Dados locais do servidor (arquivo JSON de desenvolvimento)
+server/data/
+
 npm-debug.log*
 .DS_Store
 Thumbs.db

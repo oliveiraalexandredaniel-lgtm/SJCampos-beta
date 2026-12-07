@@ -1,0 +1,62 @@
+/* Honeypot: fora da tela, sem ocupar espaço no grid do formulário. */
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Botão "Agilizar pelo WhatsApp" exibido após o envio. */
+.form__wa { justify-self: center; margin-top: 4px; }
+
+/* Botão flutuante do WhatsApp (discreto, canto inferior direito). */
+.wa-float {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--line-gold);
+  border-radius: 50%;
+  background: rgba(51, 228, 184, 0.82);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+  color: var(--gold);
+  font-size: 1.5rem;
+  transition: transform 0.35s var(--ease), background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+.wa-float:hover { transform: translateY(-3px); background: var(--gold); border-color: var(--gold); color: var(--black); }
+
+/* Consentimento (LGPD): a caixa de seleção não herda o estilo dos campos de texto. */
+.field--check .check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.55;
+  cursor: pointer;
+}
+.field--check input[type='checkbox'] {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  margin: 2px 0 0;
+  padding: 0;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+.field--check input[aria-invalid='true'] { outline: 2px solid var(--danger); outline-offset: 2px; }
+.field--check .check a { color: var(--gold); text-underline-offset: 3px; }
+
+/* Turnstile: sem espaço reservado quando não há desafio visível. */
+.turnstile:empty { display: none; }
+.turnstile { justify-self: center; }

@@ -1,4 +1,4 @@
-import { API_URL } from './config.js';
+import { API_BASE, API_URL } from './config.js';
 
 export async function enviarOrcamento(dados) {
   let resposta;
@@ -7,7 +7,9 @@ export async function enviarOrcamento(dados) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(dados),
-      signal: AbortSignal.timeout(15000),
+      credentials: 'omit',
+      // Margem para o "acordar" de uma instância gratuita do Render.
+      signal: AbortSignal.timeout(45000),
     });
   } catch {
     throw new Error('Sem conexão com o servidor. Verifique sua internet e tente novamente.');
@@ -20,4 +22,10 @@ export async function enviarOrcamento(dados) {
     throw erro;
   }
   return corpo;
+}
+
+/** Acorda a API (instâncias gratuitas do Render hibernam) assim que a página abre. */
+export function aquecerApi() {
+  if (!API_BASE) return;
+  fetch(`${API_BASE}/api/health`, { credentials: 'omit' }).catch(() => {});
 }

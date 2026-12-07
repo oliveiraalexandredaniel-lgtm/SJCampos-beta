@@ -14,7 +14,9 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/sections.css">
   <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/contato.css">
   <script type="module" src="js/main.js"></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -299,6 +301,7 @@
         <li><a href="#servicos">Serviços</a></li>
         <li><a href="#projetos">Projetos</a></li>
         <li><a href="#contato">Contato</a></li>
+        <li><a href="privacidade.html">Política de Privacidade</a></li>
         <li>
           <a href="https://www.instagram.com/marcenariasjcampos?utm_source=ig_web_button_share_sheet&gwpx=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;color:var(--gold);">
             <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
@@ -355,6 +358,19 @@
           <label for="__ID__-descricao">Descrição de projetos e/ou medidas aproximadas</label>
           <textarea id="__ID__-descricao" name="descricao" required aria-describedby="__ID__-descricao-erro" rows="4" maxlength="2000" placeholder="Ex.: cozinha em L, 3,20 m x 2,40 m, pé-direito de 2,70 m, tons amadeirados…"></textarea>
           <p class="field__error" id="__ID__-descricao-erro"></p>
+        </div>
+        <div class="field field--full field--check">
+          <label class="check" for="__ID__-aceite_privacidade">
+            <input type="checkbox" id="__ID__-aceite_privacidade" name="aceite_privacidade" required aria-describedby="__ID__-aceite_privacidade-erro">
+            <span>Li e concordo com a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a> e autorizo o contato para orçamento.</span>
+          </label>
+          <p class="field__error" id="__ID__-aceite_privacidade-erro"></p>
+        </div>
+        <!-- Verificação anti-robô (Cloudflare Turnstile): aparece só se houver desafio -->
+        <div class="turnstile field--full" data-turnstile></div>
+        <!-- Armadilha para robôs: invisível e fora do foco. Preenchido = spam, descartado no servidor. -->
+        <div class="hp" aria-hidden="true" inert>
+          <label>Não preencha este campo <input type="text" name="website" tabindex="-1" autocomplete="off" data-honeypot></label>
         </div>
         <div class="form__footer field--full">
           <button class="btn btn--gold btn--lg" type="submit"><span data-label>Enviar pedido</span> <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide.svg#send"></use></svg></button>

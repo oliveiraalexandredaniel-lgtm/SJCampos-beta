@@ -8,6 +8,8 @@ const REGRAS = {
   email: (v) => (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'Informe um e-mail válido.'),
   ambiente: (v) => (v ? '' : 'Selecione uma das opções.'),
   descricao: (v) => (v.length < 10 ? 'Conte um pouco mais (mínimo de 10 caracteres).' : ''),
+  // Caixa de seleção: o formulário envia 'sim' quando marcada e '' quando desmarcada.
+  aceite_privacidade: (v) => (v ? '' : 'Para enviar, é necessário aceitar a Política de Privacidade.'),
 };
 
 export const validarCampo = (nome, valor) => REGRAS[nome]?.(valor.trim()) ?? '';
