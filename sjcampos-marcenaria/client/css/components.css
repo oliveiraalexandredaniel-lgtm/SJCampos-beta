@@ -197,3 +197,19 @@
 @media (max-width: 560px) {
   .form { grid-template-columns: 1fr; }
 }
+
+.brand__logo {
+  display: block;
+  height: 48px;
+  width: auto;
+  max-width: 210px;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+@media (max-width: 600px) {
+  .brand__logo {
+    height: 38px;
+    max-width: 170px;
+  }
+}
