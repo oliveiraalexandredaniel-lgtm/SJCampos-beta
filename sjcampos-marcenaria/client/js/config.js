@@ -29,7 +29,7 @@ export const API_URL = `${API_BASE}/api/orcamentos`;
  * - Produção: cole a "Site Key" do widget criado no painel da Cloudflare.
  *   Enquanto estiver vazia, o formulário não envia o token (o servidor em produção recusará).
  */
-const TURNSTILE_PRODUCAO = '';
+const TURNSTILE_PRODUCAO = '0x4AAAAAAGksIme-Kp4g-s7iciK7HzgIy0o';
 const TURNSTILE_TESTE = '1x00000000000000000000AA';
 
 export const TURNSTILE_SITE_KEY = ambienteLocal ? TURNSTILE_TESTE : TURNSTILE_PRODUCAO;
