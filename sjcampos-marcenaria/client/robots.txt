@@ -2,5 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-# Quando o site tiver domínio próprio, descomente e ajuste:
-# Sitemap: https://www.seudominio.com.br/sitemap.xml
+Sitemap: https://sjcampos.pages.dev/sitemap.xml
