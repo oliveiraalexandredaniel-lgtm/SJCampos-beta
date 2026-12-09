@@ -53,6 +53,16 @@ export function carregarConfig(env = process.env) {
   }
   if (provider === 'none') avisos.push('EMAIL_PROVIDER=none: nenhum e-mail será enviado.');
 
+  // --- WhatsApp (CallMeBot — aviso instantâneo ao receber pedido) ---
+  const whatsappPhone = (env.WHATSAPP_PHONE || '').replace(/\D/g, '');
+  const callmebotApiKey = (env.CALLMEBOT_API_KEY || '').trim();
+  if ((whatsappPhone && !callmebotApiKey) || (!whatsappPhone && callmebotApiKey)) {
+    avisos.push('WHATSAPP_PHONE e CALLMEBOT_API_KEY devem ser preenchidas juntas para ativar o aviso no WhatsApp.');
+  }
+  if (!whatsappPhone && !callmebotApiKey) {
+    avisos.push('WhatsApp CallMeBot desativado (WHATSAPP_PHONE/CALLMEBOT_API_KEY ausentes).');
+  }
+
   // --- Cloudflare Turnstile (CAPTCHA) ---
   const turnstileSecretKey = env.TURNSTILE_SECRET_KEY || '';
   if (!turnstileSecretKey) {
@@ -102,6 +112,10 @@ export function carregarConfig(env = process.env) {
         resendApiKey: env.RESEND_API_KEY || '',
         destino: env.MARCENARIA_EMAIL || '',
         remetente: env.EMAIL_FROM || 'SJCampos Site <onboarding@resend.dev>',
+      }),
+      whatsapp: Object.freeze({
+        phone: whatsappPhone,
+        apiKey: callmebotApiKey,
       }),
       dataDir: path.resolve(serverDir, env.DATA_DIR || './data'),
       clientDir: path.resolve(serverDir, '../client'),
